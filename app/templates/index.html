@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Enterprise Knowledge Agent</title>
+
+
+    <style>
+
+        /* =========================================
+           RESET
+        ========================================= */
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background: #f5f6f8;
+
+            color: #1f2937;
+
+        }
+
+
+        button,
+        textarea {
+
+            font-family: inherit;
+
+        }
+
+
+        /* =========================================
+           APP
+        ========================================= */
+
+        .app {
+
+            display: flex;
+
+            height: 100vh;
+
+            overflow: hidden;
+
+        }
+
+
+        /* =========================================
+           SIDEBAR
+        ========================================= */
+
+        .sidebar {
+
+            width: 250px;
+
+            min-width: 250px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            padding: 24px 16px;
+
+            background: #111827;
+
+            color: white;
+
+        }
+
+
+        .logo {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            margin-bottom: 30px;
+
+            font-size: 19px;
+
+            font-weight: bold;
+
+        }
+
+
+        .logo-icon {
+
+            width: 36px;
+
+            height: 36px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 9px;
+
+            background: white;
+
+            color: #111827;
+
+            font-size: 20px;
+
+        }
+
+
+        /* =========================================
+           NEW CHAT
+        ========================================= */
+
+        .new-chat {
+
+            width: 100%;
+
+            padding: 12px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 8px;
+
+            border: 1px solid #374151;
+
+            border-radius: 8px;
+
+            background: #1f2937;
+
+            color: white;
+
+            cursor: pointer;
+
+            font-size: 14px;
+
+        }
+
+
+        .new-chat:hover {
+
+            background: #374151;
+
+        }
+
+
+        /* =========================================
+           SIDEBAR HISTORY
+        ========================================= */
+
+        .sidebar-title {
+
+            margin-top: 30px;
+
+            margin-bottom: 10px;
+
+            padding-left: 5px;
+
+            color: #9ca3af;
+
+            font-size: 11px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.08em;
+
+        }
+
+
+        .history-item {
+
+            width: 100%;
+
+            padding: 10px;
+
+            margin-bottom: 3px;
+
+            border: none;
+
+            border-radius: 6px;
+
+            background: transparent;
+
+            color: #d1d5db;
+
+            text-align: left;
+
+            cursor: pointer;
+
+            font-size: 13px;
+
+        }
+
+
+        .history-item:hover {
+
+            background: #1f2937;
+
+            color: white;
+
+        }
+
+
+        /* =========================================
+           SIDEBAR STATUS
+        ========================================= */
+
+        .sidebar-bottom {
+
+            margin-top: auto;
+
+            padding-top: 15px;
+
+            border-top: 1px solid #293241;
+
+        }
+
+
+        .system-status {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            padding: 8px;
+
+        }
+
+
+        .status-dot {
+
+            width: 8px;
+
+            height: 8px;
+
+            border-radius: 50%;
+
+            background: #22c55e;
+
+        }
+
+
+        .status-text {
+
+            color: #9ca3af;
+
+            font-size: 11px;
+
+        }
+
+
+        /* =========================================
+           MAIN
+        ========================================= */
+
+        .main {
+
+            flex: 1;
+
+            min-width: 0;
+
+            display: flex;
+
+            flex-direction: column;
+
+        }
+
+
+        /* =========================================
+           HEADER
+        ========================================= */
+
+        .header {
+
+            height: 72px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 30px;
+
+            background: white;
+
+            border-bottom: 1px solid #e5e7eb;
+
+        }
+
+
+        .header h1 {
+
+            margin: 0;
+
+            font-size: 18px;
+
+        }
+
+
+        .header p {
+
+            margin: 4px 0 0;
+
+            color: #6b7280;
+
+            font-size: 12px;
+
+        }
+
+
+        .online-status {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            color: #4b5563;
+
+            font-size: 12px;
+
+        }
+
+
+        /* =========================================
+           CHAT AREA
+        ========================================= */
+
+        .chat-area {
+
+            flex: 1;
+
+            overflow-y: auto;
+
+            padding: 40px 20px;
+
+        }
+
+
+        .chat-container {
+
+            width: 100%;
+
+            max-width: 850px;
+
+            margin: 0 auto;
+
+        }
+
+
+        /* =========================================
+           WELCOME
+        ========================================= */
+
+        .welcome {
+
+            margin-top: 70px;
+
+            text-align: center;
+
+        }
+
+
+        .welcome-icon {
+
+            width: 60px;
+
+            height: 60px;
+
+            margin: 0 auto 20px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 15px;
+
+            background: #111827;
+
+            color: white;
+
+            font-size: 25px;
+
+        }
+
+
+        .welcome h2 {
+
+            margin: 0 0 10px;
+
+            font-size: 29px;
+
+        }
+
+
+        .welcome p {
+
+            max-width: 550px;
+
+            margin: 0 auto;
+
+            color: #6b7280;
+
+            line-height: 1.6;
+
+            font-size: 14px;
+
+        }
+
+
+        /* =========================================
+           SUGGESTIONS
+        ========================================= */
+
+        .suggestions {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 12px;
+
+            margin-top: 30px;
+
+        }
+
+
+        .suggestion {
+
+            padding: 16px;
+
+            min-height: 95px;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 10px;
+
+            background: white;
+
+            cursor: pointer;
+
+            text-align: left;
+
+        }
+
+
+        .suggestion:hover {
+
+            border-color: #9ca3af;
+
+            box-shadow:
+                0 4px 15px rgba(0, 0, 0, 0.05);
+
+        }
+
+
+        .suggestion-title {
+
+            font-weight: bold;
+
+            font-size: 14px;
+
+        }
+
+
+        .suggestion-description {
+
+            margin-top: 7px;
+
+            color: #6b7280;
+
+            font-size: 12px;
+
+            line-height: 1.5;
+
+        }
+
+
+        /* =========================================
+           MESSAGES
+        ========================================= */
+
+        .messages {
+
+            width: 100%;
+
+        }
+
+
+        .message {
+
+            display: flex;
+
+            gap: 12px;
+
+            margin-bottom: 28px;
+
+        }
+
+
+        .avatar {
+
+            width: 36px;
+
+            height: 36px;
+
+            min-width: 36px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 9px;
+
+            background: #111827;
+
+            color: white;
+
+            font-size: 10px;
+
+            font-weight: bold;
+
+        }
+
+
+        .user .avatar {
+
+            background: #e5e7eb;
+
+            color: #374151;
+
+        }
+
+
+        .message-content-wrapper {
+
+            max-width: 720px;
+
+        }
+
+
+        .message-name {
+
+            margin-bottom: 5px;
+
+            color: #6b7280;
+
+            font-size: 11px;
+
+            font-weight: bold;
+
+        }
+
+
+        .message-content {
+
+            padding: 11px 14px;
+
+            border-radius: 10px;
+
+            background: white;
+
+            border: 1px solid #e5e7eb;
+
+            line-height: 1.6;
+
+            font-size: 14px;
+
+            white-space: pre-wrap;
+
+        }
+
+
+        .user .message-content {
+
+            background: #eef0f2;
+
+        }
+
+
+        /* =========================================
+           LOADING
+        ========================================= */
+
+        .loading {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 5px;
+
+            padding: 12px 0;
+
+            color: #6b7280;
+
+            font-size: 13px;
+
+        }
+
+
+        .loading-dot {
+
+            width: 6px;
+
+            height: 6px;
+
+            border-radius: 50%;
+
+            background: #6b7280;
+
+            animation: blink 1.2s infinite;
+
+        }
+
+
+        .loading-dot:nth-child(2) {
+
+            animation-delay: 0.15s;
+
+        }
+
+
+        .loading-dot:nth-child(3) {
+
+            animation-delay: 0.3s;
+
+        }
+
+
+        @keyframes blink {
+
+            0%,
+            100% {
+
+                opacity: 0.25;
+
+            }
+
+            50% {
+
+                opacity: 1;
+
+            }
+
+        }
+
+
+        /* =========================================
+           INPUT AREA
+        ========================================= */
+
+        .input-area {
+
+            padding: 15px 25px 20px;
+
+            background: #f5f6f8;
+
+        }
+
+
+        .input-box {
+
+            max-width: 850px;
+
+            margin: 0 auto;
+
+            display: flex;
+
+            align-items: flex-end;
+
+            padding: 8px 8px 8px 15px;
+
+            background: white;
+
+            border: 1px solid #d1d5db;
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 3px 12px rgba(0, 0, 0, 0.03);
+
+        }
+
+
+        #question {
+
+            flex: 1;
+
+            min-height: 42px;
+
+            max-height: 140px;
+
+            padding: 10px;
+
+            border: none;
+
+            outline: none;
+
+            resize: none;
+
+            color: #111827;
+
+            font-size: 14px;
+
+        }
+
+
+        #question::placeholder {
+
+            color: #9ca3af;
+
+        }
+
+
+        #send-button {
+
+            width: 42px;
+
+            height: 42px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: #111827;
+
+            color: white;
+
+            cursor: pointer;
+
+            font-size: 19px;
+
+        }
+
+
+        #send-button:hover {
+
+            background: #374151;
+
+        }
+
+
+        #send-button:disabled {
+
+            opacity: 0.4;
+
+            cursor: not-allowed;
+
+        }
+
+
+        .help-text {
+
+            max-width: 850px;
+
+            margin: 8px auto 0;
+
+            text-align: center;
+
+            color: #9ca3af;
+
+            font-size: 10px;
+
+        }
+
+
+        /* =========================================
+           ERROR
+        ========================================= */
+
+        .error-message {
+
+            color: #b91c1c;
+
+            background: #fef2f2;
+
+            border-color: #fecaca;
+
+        }
+
+
+        /* =========================================
+           MOBILE
+        ========================================= */
+
+        @media (max-width: 700px) {
+
+            .sidebar {
+
+                display: none;
+
+            }
+
+
+            .header {
+
+                padding: 0 15px;
+
+            }
+
+
+            .chat-area {
+
+                padding: 25px 12px;
+
+            }
+
+
+            .suggestions {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .input-area {
+
+                padding: 10px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="app">
+
+
+    <!-- =====================================
+         SIDEBAR
+    ====================================== -->
+
+    <aside class="sidebar">
+
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                ◈
+            </div>
+
+            Enterprise AI
+
+        </div>
+
+
+        <button
+            class="new-chat"
+            onclick="newChat()"
+        >
+
+            <span>＋</span>
+
+            New Chat
+
+        </button>
+
+
+        <div class="sidebar-title">
+            Recent Conversations
+        </div>
+
+
+        <button class="history-item">
+            Refund Policy
+        </button>
+
+
+        <button class="history-item">
+            Project Information
+        </button>
+
+
+        <button class="history-item">
+            Employee Policies
+        </button>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="system-status">
+
+                <span class="status-dot"></span>
+
+                <span class="status-text">
+                    Knowledge Agent Online
+                </span>
+
+            </div>
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- =====================================
+         MAIN
+    ====================================== -->
+
+    <main class="main">
+
+
+        <!-- HEADER -->
+
+        <header class="header">
+
+            <div>
+
+                <h1>
+                    Enterprise Knowledge Agent
+                </h1>
+
+                <p>
+                    Ask questions about your organization's knowledge
+                </p>
+
+            </div>
+
+
+            <div class="online-status">
+
+                <span class="status-dot"></span>
+
+                Online
+
+            </div>
+
+        </header>
+
+
+
+        <!-- CHAT -->
+
+        <section class="chat-area">
+
+
+            <div
+                id="chat-container"
+                class="chat-container"
+            >
+
+
+                <!-- WELCOME -->
+
+                <div
+                    id="welcome"
+                    class="welcome"
+                >
+
+
+                    <div class="welcome-icon">
+                        ◈
+                    </div>
+
+
+                    <h2>
+                        How can I help?
+                    </h2>
+
+
+                    <p>
+
+                        Ask questions about company
+                        documents, policies, projects,
+                        employees and knowledge.
+
+                    </p>
+
+
+                    <!-- SUGGESTIONS -->
+
+                    <div class="suggestions">
+
+
+                        <button
+                            class="suggestion"
+                            onclick="useSuggestion(
+                                'What is our refund policy?'
+                            )"
+                        >
+
+                            <div class="suggestion-title">
+                                Refund Policy
+                            </div>
+
+                            <div class="suggestion-description">
+                                Find information about refunds
+                            </div>
+
+                        </button>
+
+
+                        <button
+                            class="suggestion"
+                            onclick="useSuggestion(
+                                'What projects does John work on?'
+                            )"
+                        >
+
+                            <div class="suggestion-title">
+                                Project Information
+                            </div>
+
+                            <div class="suggestion-description">
+                                Find project relationships
+                            </div>
+
+                        </button>
+
+
+                        <button
+                            class="suggestion"
+                            onclick="useSuggestion(
+                                'What is the employee vacation policy?'
+                            )"
+                        >
+
+                            <div class="suggestion-title">
+                                Employee Policies
+                            </div>
+
+                            <div class="suggestion-description">
+                                Search company policies
+                            </div>
+
+                        </button>
+
+
+                    </div>
+
+                </div>
+
+
+                <!-- MESSAGES -->
+
+                <div id="messages"></div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- INPUT -->
+
+        <footer class="input-area">
+
+
+            <div class="input-box">
+
+
+                <textarea
+                    id="question"
+                    placeholder="Ask a question about your organization..."
+                    rows="1"
+                    onkeydown="handleKeyDown(event)"
+                ></textarea>
+
+
+                <button
+                    id="send-button"
+                    onclick="sendMessage()"
+                    title="Send message"
+                >
+
+                    ↑
+
+                </button>
+
+
+            </div>
+
+
+            <div class="help-text">
+
+                Press Enter to send · Shift + Enter for a new line
+
+            </div>
+
+
+        </footer>
+
+
+    </main>
+
+
+</div>
+
+
+
+<script>
+
+
+    /* =========================================
+       SEND MESSAGE
+    ========================================= */
+
+    async function sendMessage() {
+
+
+        const input =
+            document.getElementById(
+                "question"
+            );
+
+
+        const button =
+            document.getElementById(
+                "send-button"
+            );
+
+
+        const question =
+            input.value.trim();
+
+
+        /*
+         * Don't send empty messages
+         */
+
+        if (!question) {
+
+            return;
+
+        }
+
+
+        /*
+         * Disable button
+         */
+
+        button.disabled = true;
+
+
+        /*
+         * Hide welcome screen
+         */
+
+        const welcome =
+            document.getElementById(
+                "welcome"
+            );
+
+
+        welcome.style.display = "none";
+
+
+        /*
+         * Add user's message
+         */
+
+        addMessage(
+            "user",
+            question
+        );
+
+
+        /*
+         * Clear input
+         */
+
+        input.value = "";
+
+
+        /*
+         * Add loading message
+         */
+
+        const loadingId =
+            addLoadingMessage();
+
+
+        try {
+
+
+            console.log(
+                "Sending question:",
+                question
+            );
+
+
+            /*
+             * Call FastAPI
+             *
+             * Because this HTML page is served
+             * by FastAPI, we can simply use:
+             *
+             * /api/chat
+             */
+
+            const response =
+                await fetch(
+                    "/api/chat",
+                    {
+
+                        method: "POST",
+
+                        headers: {
+
+                            "Content-Type":
+                                "application/json"
+
+                        },
+
+                       body: JSON.stringify({
+                       question: question,
+                       user_id: "demo-user"
+                        })
+                    }
+                );
+
+
+            console.log(
+                "API status:",
+                response.status
+            );
+
+
+            /*
+             * Remove loading message
+             */
+
+            removeMessage(
+                loadingId
+            );
+
+
+            /*
+             * Check HTTP status
+             */
+
+            if (!response.ok) {
+
+
+                let errorText =
+                    "Server returned an error.";
+
+
+                try {
+
+                    const errorData =
+                        await response.json();
+
+                    console.error(
+                        "API error:",
+                        errorData
+                    );
+
+                } catch (error) {
+
+                    console.error(
+                        "Could not read error response."
+                    );
+
+                }
+
+
+                addMessage(
+                    "assistant",
+                    errorText,
+                    true
+                );
+
+
+                return;
+
+            }
+
+
+            /*
+             * Convert response to JSON
+             */
+
+            const data =
+                await response.json();
+
+
+            console.log(
+                "API response:",
+                data
+            );
+
+
+            /*
+             * Display answer
+             */
+
+            addMessage(
+                "assistant",
+                data.answer
+            );
+
+
+        } catch (error) {
+
+
+            /*
+             * Remove loading message
+             */
+
+            removeMessage(
+                loadingId
+            );
+
+
+            console.error(
+                "Request failed:",
+                error
+            );
+
+
+            addMessage(
+                "assistant",
+                "I couldn't connect to the knowledge agent. Please check that FastAPI is running.",
+                true
+            );
+
+
+        } finally {
+
+
+            /*
+             * Enable button
+             */
+
+            button.disabled = false;
+
+
+            /*
+             * Focus input
+
+             */
+
+            input.focus();
+
+        }
+
+    }
+
+
+
+    /* =========================================
+       ADD MESSAGE
+    ========================================= */
+
+    function addMessage(
+        role,
+        text,
+        isError = false
+    ) {
+
+
+        const messages =
+            document.getElementById(
+                "messages"
+            );
+
+
+        const message =
+            document.createElement(
+                "div"
+            );
+
+
+        message.className =
+            "message " + role;
+
+
+        /*
+         * Avatar
+         */
+
+        const avatar =
+            document.createElement(
+                "div"
+            );
+
+
+        avatar.className =
+            "avatar";
+
+
+        avatar.textContent =
+            role === "user"
+                ? "You"
+                : "AI";
+
+
+        /*
+         * Wrapper
+         */
+
+        const wrapper =
+            document.createElement(
+                "div"
+            );
+
+
+        wrapper.className =
+            "message-content-wrapper";
+
+
+        /*
+         * Name
+         */
+
+        const name =
+            document.createElement(
+                "div"
+            );
+
+
+        name.className =
+            "message-name";
+
+
+        name.textContent =
+            role === "user"
+                ? "You"
+                : "Knowledge Agent";
+
+
+        /*
+         * Content
+         */
+
+        const content =
+            document.createElement(
+                "div"
+            );
+
+
+        content.className =
+            "message-content";
+
+
+        if (isError) {
+
+            content.classList.add(
+                "error-message"
+            );
+
+        }
+
+
+        /*
+         * textContent is used instead
+         * of innerHTML for safety.
+         */
+
+        content.textContent =
+            text;
+
+
+        /*
+         * Build message
+         */
+
+        wrapper.appendChild(
+            name
+        );
+
+
+        wrapper.appendChild(
+            content
+        );
+
+
+        message.appendChild(
+            avatar
+        );
+
+
+        message.appendChild(
+            wrapper
+        );
+
+
+        messages.appendChild(
+            message
+        );
+
+
+        /*
+         * Scroll to bottom
+         */
+
+        scrollToBottom();
+
+
+        return message.id;
+
+    }
+
+
+
+    /* =========================================
+       LOADING MESSAGE
+    ========================================= */
+
+    function addLoadingMessage() {
+
+
+        const messages =
+            document.getElementById(
+                "messages"
+            );
+
+
+        const message =
+            document.createElement(
+                "div"
+            );
+
+
+        const id =
+            "loading-" +
+            Date.now();
+
+
+        message.id = id;
+
+
+        message.className =
+            "message assistant";
+
+
+        message.innerHTML = `
+
+            <div class="avatar">
+                AI
+            </div>
+
+            <div class="message-content-wrapper">
+
+                <div class="message-name">
+                    Knowledge Agent
+                </div>
+
+                <div class="loading">
+
+                    <span class="loading-dot"></span>
+
+                    <span class="loading-dot"></span>
+
+                    <span class="loading-dot"></span>
+
+                    <span>
+                        Searching knowledge...
+                    </span>
+
+                </div>
+
+            </div>
+
+        `;
+
+
+        messages.appendChild(
+            message
+        );
+
+
+        scrollToBottom();
+
+
+        return id;
+
+    }
+
+
+
+    /* =========================================
+       REMOVE MESSAGE
+    ========================================= */
+
+    function removeMessage(id) {
+
+
+        const element =
+            document.getElementById(
+                id
+            );
+
+
+        if (element) {
+
+            element.remove();
+
+        }
+
+    }
+
+
+
+    /* =========================================
+       SCROLL
+    ========================================= */
+
+    function scrollToBottom() {
+
+
+        const chatArea =
+            document.querySelector(
+                ".chat-area"
+            );
+
+
+        chatArea.scrollTop =
+            chatArea.scrollHeight;
+
+    }
+
+
+
+    /* =========================================
+       SUGGESTION
+    ========================================= */
+
+    function useSuggestion(text) {
+
+
+        const input =
+            document.getElementById(
+                "question"
+            );
+
+
+        input.value =
+            text;
+
+
+        input.focus();
+
+    }
+
+
+
+    /* =========================================
+       ENTER KEY
+    ========================================= */
+
+    function handleKeyDown(event) {
+
+
+        /*
+         * Enter sends message.
+         *
+         * Shift + Enter creates
+         * a new line.
+         */
+
+        if (
+            event.key === "Enter" &&
+            !event.shiftKey
+        ) {
+
+
+            event.preventDefault();
+
+
+            sendMessage();
+
+        }
+
+    }
+
+
+
+    /* =========================================
+       NEW CHAT
+    ========================================= */
+
+    function newChat() {
+
+
+        /*
+         * Remove all messages
+         */
+
+        document.getElementById(
+            "messages"
+        ).innerHTML = "";
+
+
+        /*
+         * Show welcome screen
+         */
+
+        document.getElementById(
+            "welcome"
+        ).style.display = "block";
+
+
+        /*
+         * Clear input
+         */
+
+        document.getElementById(
+            "question"
+        ).value = "";
+
+
+        /*
+         * Focus input
+         */
+
+        document.getElementById(
+            "question"
+        ).focus();
+
+    }
+
+
+
+    /* =========================================
+       STARTUP
+    ========================================= */
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        function () {
+
+            document.getElementById(
+                "question"
+            ).focus();
+
+        }
+    );
+
+
+</script>
+
+
+</body>
+
+</html>
